@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head><script src="./_runtime/open-from-disk.js" data-key="e654d126-0c42-4b75-a6a9-a87aca80b8b8"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Ledger — Meet Kothari</title>
+<script src="./support.js"></script>
+</head>
+<body style="margin:0">
+<x-dc>
+<helmet data-dc-atomics>
+<link rel="stylesheet" href="_ds/industry-7643bee2-072b-42dc-a887-0a78a4204521/styles.css">
+<script src="_ds/industry-7643bee2-072b-42dc-a887-0a78a4204521/_ds_bundle.js"></script>
+<link rel="stylesheet" href="site.css">
+</helmet>
+<div class="mk">
+  <header class="nav">
+    <div class="wrap nav__in">
+      <a href="Home.dc.html" class="brand"><span class="brand__mark">MK</span><span class="brand__name">MEET KOTHARI</span></a>
+      <a href="Builds.dc.html" class="nav__link">After hours</a>
+      <a href="Ledger.dc.html" class="nav__link nav__link--on">The Ledger</a>
+      <a href="uploads/Meet-Kothari-Resume.pdf" target="_blank" rel="noopener" class="nav__link">Resume</a>
+      <button type="button" class="icon-btn" onClick="{{ toggleTheme }}" aria-label="{{ themeLabel }}" title="{{ themeLabel }}">
+        <sc-if value="{{ isDark }}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"></path></svg></sc-if>
+        <sc-if value="{{ isLight }}" hint-placeholder-val="{{ true }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg></sc-if>
+      </button>
+    </div>
+  </header>
+  <main class="main">
+    <div class="wrap">
+      <div class="crumbs"><a href="Home.dc.html">Meet Kothari</a> / The Ledger</div>
+      <h1 class="page-title">The Ledger</h1>
+      <p class="page-dek">Notes on building software &mdash; from systems that move money to the AI tools I use every day. Entries post when they&rsquo;re ready, not on a schedule.</p>
+      <div class="filters">
+        <sc-for list="{{ filters }}" as="f" hint-placeholder-count="4"><button type="button" class="{{ f.cls }}" onClick="{{ f.pick }}">{{ f.name }}</button></sc-for>
+      </div>
+      <div class="label" style="margin:30px 0 0">{{ count }} &middot; first ones in drafts</div>
+      <div>
+        <sc-for list="{{ entries }}" as="x" hint-placeholder-count="4">
+          <sc-if value="{{ x.written }}" hint-placeholder-val="{{ true }}">
+            <a class="post-row" href="LedgerPost.dc.html">
+              <span class="post-row__date">DRAFT</span>
+              <span><span class="post-row__title" style="display:block">{{ x.title }}</span><span class="post-row__dek" style="display:block">{{ x.dek }}</span></span>
+              <span class="post-row__side"><span class="chip">{{ x.topic }}</span><span class="mono muted" style="font-size:12px">{{ x.side }}</span></span>
+            </a>
+          </sc-if>
+          <sc-if value="{{ x.quiet }}">
+            <div class="post-row post-row--quiet">
+              <span class="post-row__date">SOON</span>
+              <span><span class="post-row__title" style="display:block">{{ x.title }}</span><span class="post-row__dek" style="display:block">{{ x.dek }}</span></span>
+              <span class="post-row__side"><span class="chip">{{ x.topic }}</span><span class="mono muted" style="font-size:12px">{{ x.side }}</span></span>
+            </div>
+          </sc-if>
+        </sc-for>
+      </div>
+      <div class="subscribe">
+        <span>Want the first one when it&rsquo;s out?</span>
+        <a href="mailto:reachmskothari@gmail.com?subject=The%20Ledger%20%E2%80%94%20send%20me%20the%20first%20one&body=Hi%20Meet%2C%20send%20me%20the%20first%20entry%20of%20The%20Ledger%20when%20it%27s%20out.">Send me a note and I&rsquo;ll email it to you &rarr;</a>
+      </div>
+    </div>
+  </main>
+  <footer class="foot">
+    <div class="wrap foot__in">
+      <span>&copy; {{ year }} Meet Kothari &middot; Pune</span>
+      <span style="display:flex;gap:16px"><a href="https://github.com/mskothari07" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/kothari-meet/" target="_blank" rel="noopener">LinkedIn</a><span>All entries reconciled &#10003;</span></span>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280}}'>
+const ENTRIES = [
+  { title: "Building a chat that forgets", dek: "How Whisper Room passes messages along without keeping any of them \u2014 Socket.IO rooms, one Redis set, and a delete that reaches everyone.", topic: "Building", read: "2 min", written: true },
+  { title: "Writing my own Claude Code", dek: "An agent loop, three tools, and what it taught me about AI agents.", topic: "AI", read: "", written: false },
+  { title: "From priority lists to a routing engine", dek: "What changes when every payout picks its own bank.", topic: "Payments", read: "", written: false },
+  { title: "What reconciliation actually proves", dek: "Matching the ledger to the bank \u2014 and what to do with what doesn\u2019t match.", topic: "Payments", read: "", written: false }
+];
+const TOPICS = ["All", "Payments", "Building", "AI"];
+
+class Component extends DCLogic {
+  state = { theme: "light", topic: "All" };
+  componentDidMount() {
+    let t = null;
+    try { t = localStorage.getItem("mk-portfolio-theme"); } catch (e) {}
+    if (t !== "dark" && t !== "light") t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    this.applyTheme(t);
+    if (this.mount) this.mount();
+  }
+  applyTheme(theme) {
+    try { document.documentElement.setAttribute("data-mkpf", theme); } catch (e) {}
+    try { localStorage.setItem("mk-portfolio-theme", theme); } catch (e) {}
+    this.setState({ theme });
+  }
+  themeVals() {
+    const dark = this.state.theme === "dark";
+    return { isDark: dark, isLight: !dark, themeLabel: dark ? "Switch to light mode" : "Switch to dark mode",
+      toggleTheme: () => this.applyTheme(dark ? "light" : "dark"), year: new Date().getFullYear() };
+  }
+  renderVals() {
+    const topic = this.state.topic;
+    const list = ENTRIES.filter(x => topic === "All" || x.topic === topic).map(x => Object.assign({}, x, {
+      quiet: !x.written, side: x.written ? x.read + " read" : "coming soon"
+    }));
+    return Object.assign(this.themeVals(), {
+      filters: TOPICS.map(t => ({ name: t, cls: t === topic ? "filter filter--on" : "filter", pick: () => this.setState({ topic: t }) })),
+      entries: list, count: list.length + (list.length === 1 ? " entry" : " entries")
+    });
+  }
+}
+</script>
+</body>
+</html>

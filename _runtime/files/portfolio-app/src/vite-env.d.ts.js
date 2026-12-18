@@ -1,0 +1,1 @@
+(function (s) { 'use strict'; if (location.protocol === 'file:' && s.fileKey === 'e654d126-0c42-4b75-a6a9-a87aca80b8b8') s.fileData = "/// <reference types=\"vite/client\" />\n\ninterface ImportMetaEnv {\n  readonly VITE_RESUME_URL?: string;\n}\n"; })(document.currentScript);

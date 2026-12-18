@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head><script src="./_runtime/open-from-disk.js" data-key="e654d126-0c42-4b75-a6a9-a87aca80b8b8"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>After hours — Meet Kothari</title>
+<script src="./support.js"></script>
+</head>
+<body style="margin:0">
+<x-dc>
+<helmet data-dc-atomics>
+<link rel="stylesheet" href="_ds/industry-7643bee2-072b-42dc-a887-0a78a4204521/styles.css">
+<script src="_ds/industry-7643bee2-072b-42dc-a887-0a78a4204521/_ds_bundle.js"></script>
+<link rel="stylesheet" href="site.css">
+</helmet>
+<div class="mk">
+  <header class="nav">
+    <div class="wrap nav__in">
+      <a href="Home.dc.html" class="brand"><span class="brand__mark">MK</span><span class="brand__name">MEET KOTHARI</span></a>
+      <a href="Builds.dc.html" class="nav__link nav__link--on">After hours</a>
+      <a href="Ledger.dc.html" class="nav__link">The Ledger</a>
+      <a href="uploads/Meet-Kothari-Resume.pdf" target="_blank" rel="noopener" class="nav__link">Resume</a>
+      <button type="button" class="icon-btn" onClick="{{ toggleTheme }}" aria-label="{{ themeLabel }}" title="{{ themeLabel }}">
+        <sc-if value="{{ isDark }}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"></path></svg></sc-if>
+        <sc-if value="{{ isLight }}" hint-placeholder-val="{{ true }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg></sc-if>
+      </button>
+    </div>
+  </header>
+  <main class="main">
+    <div class="wrap">
+      <div class="crumbs"><a href="Home.dc.html">Meet Kothari</a> / After hours</div>
+      <h1 class="page-title">After hours</h1>
+      <p class="page-dek">Things I build when nobody&rsquo;s asking. Few, but real &mdash; each one taught me something the day job didn&rsquo;t.</p>
+      <div style="margin-top:22px">
+        <article class="build">
+          <div class="build__meta"><span class="stamp stamp--settled">SETTLED</span><span>Web app &middot; 2025</span></div>
+          <h2 class="build__name">Whisper Room</h2>
+          <p class="build__tag">A chat room that forgets.</p>
+          <p class="build__body">Make a room, share its ID, talk in real time. Messages are passed along and never saved &mdash; and deleting the room clears it for everyone, at once.</p>
+          <div class="demo">
+            <div class="demo__bar"><i></i><i></i><i></i><span>room k3x9q2</span></div>
+            <div class="chat">
+              <div class="bub bub--them">you up? sending the plan</div>
+              <div class="bub bub--me">yep, go</div>
+              <div class="bub bub--them">launch moves to friday</div>
+              <div class="bub bub--me">got it. deleting the room</div>
+              <div class="chat__gone">room deleted &mdash; for everyone</div>
+            </div>
+            <div class="demo__cap">messages pass through &middot; nothing is kept</div>
+          </div>
+          <p class="build__stack">Next.js 15 &middot; React 19 &middot; Socket.IO &middot; Redis</p>
+          <div class="build__go"><a href="https://whisper-room.vercel.app" target="_blank" rel="noopener">Try it &nearr;</a><a href="https://github.com/mskothari07/whisper-room" target="_blank" rel="noopener">Frontend code &nearr;</a><a href="https://github.com/mskothari07/whisper-room-server" target="_blank" rel="noopener">Server code &nearr;</a></div>
+        </article>
+        <article class="build">
+          <div class="build__meta"><span class="stamp stamp--settled">SETTLED</span><span>Command-line tool &middot; 2026</span></div>
+          <h2 class="build__name">My own Claude Code</h2>
+          <p class="build__tag">An AI coding agent, from scratch.</p>
+          <p class="build__body">Give it a task and it runs the model in a loop &mdash; reading files, writing files and running shell commands until the job is done. Built in TypeScript on Bun, as a CodeCrafters challenge.</p>
+          <div class="demo">
+            <div class="demo__bar"><i></i><i></i><i></i><span>~/project</span></div>
+            <div class="term">
+              <div class="term__l"><span class="t-dim">$</span> claude -p "make the failing test pass"</div>
+              <div class="term__l"><span class="t-acc">&rarr; Read</span>  src/cart.ts</div>
+              <div class="term__l"><span class="t-acc">&rarr; Bash</span>  npm test <span class="t-dim">&mdash; 1 failing</span></div>
+              <div class="term__l"><span class="t-acc">&rarr; Write</span> src/cart.ts</div>
+              <div class="term__l"><span class="t-acc">&rarr; Bash</span>  npm test <span class="t-dim">&mdash; all passing</span></div>
+              <div class="term__l"><span class="t-ok">&#10003; done.</span> Fixed the rounding in cart totals.</div>
+            </div>
+            <div class="demo__cap">the agent loop: ask the model, run its tool, repeat</div>
+          </div>
+          <p class="build__stack">TypeScript &middot; Bun &middot; OpenAI SDK &middot; OpenRouter</p>
+          <div class="build__go"><a href="https://github.com/mskothari07/myown-claude-code" target="_blank" rel="noopener">Code &nearr;</a></div>
+        </article>
+      </div>
+      <div class="workbench">
+        <span class="stamp stamp--pending">PENDING</span>
+        <h2 class="workbench__title">An iOS app for everything</h2>
+        <p class="workbench__body">Expenses, fitness and the rest of my day in one place &mdash; the app I wanted and couldn&rsquo;t find. It lands here when it&rsquo;s ready.</p>
+      </div>
+      <a class="more" href="https://github.com/mskothari07?tab=repositories" target="_blank" rel="noopener">Smaller experiments live on GitHub <span>&nearr;</span></a>
+    </div>
+  </main>
+  <footer class="foot">
+    <div class="wrap foot__in">
+      <span>&copy; {{ year }} Meet Kothari &middot; Pune</span>
+      <span style="display:flex;gap:16px"><a href="https://github.com/mskothari07" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/kothari-meet/" target="_blank" rel="noopener">LinkedIn</a><span>All entries reconciled &#10003;</span></span>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280}}'>
+class Component extends DCLogic {
+  state = { theme: "light" };
+  componentDidMount() {
+    let t = null;
+    try { t = localStorage.getItem("mk-portfolio-theme"); } catch (e) {}
+    if (t !== "dark" && t !== "light") t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    this.applyTheme(t);
+    if (this.mount) this.mount();
+  }
+  applyTheme(theme) {
+    try { document.documentElement.setAttribute("data-mkpf", theme); } catch (e) {}
+    try { localStorage.setItem("mk-portfolio-theme", theme); } catch (e) {}
+    this.setState({ theme });
+  }
+  themeVals() {
+    const dark = this.state.theme === "dark";
+    return { isDark: dark, isLight: !dark, themeLabel: dark ? "Switch to light mode" : "Switch to dark mode",
+      toggleTheme: () => this.applyTheme(dark ? "light" : "dark"), year: new Date().getFullYear() };
+  }
+  renderVals() { return this.themeVals(); }
+}
+</script>
+</body>
+</html>

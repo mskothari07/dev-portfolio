@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html>
+<head><script src="./_runtime/open-from-disk.js" data-key="e654d126-0c42-4b75-a6a9-a87aca80b8b8"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meet Kothari — Full-stack engineer</title>
+<script src="./support.js"></script>
+</head>
+<body style="margin:0">
+<x-dc>
+<helmet data-dc-atomics="">
+<link rel="stylesheet" href="_ds/industry-7643bee2-072b-42dc-a887-0a78a4204521/styles.css">
+<script src="_ds/industry-7643bee2-072b-42dc-a887-0a78a4204521/_ds_bundle.js"></script>
+<link rel="stylesheet" href="site.css">
+</helmet>
+<div class="mk">
+  <header class="nav">
+    <div class="wrap nav__in">
+      <a href="Home.dc.html" class="brand"><span class="brand__mark">MK</span><span class="brand__name">MEET KOTHARI</span></a>
+      <a href="Builds.dc.html" class="nav__link">After hours</a>
+      <a href="Ledger.dc.html" class="nav__link">The Ledger</a>
+      <a href="uploads/Meet-Kothari-Resume.pdf" target="_blank" rel="noopener" class="nav__link">Resume</a>
+      <button type="button" class="icon-btn" onClick="{{ toggleTheme }}" aria-label="{{ themeLabel }}" title="{{ themeLabel }}">
+        <sc-if value="{{ isDark }}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"></path></svg></sc-if>
+        <sc-if value="{{ isLight }}" hint-placeholder-val="{{ true }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg></sc-if>
+      </button>
+    </div>
+  </header>
+  <main class="main">
+    <div class="wrap">
+      <section class="hero">
+        <h1 class="hero__name">Meet Kothari</h1>
+        <p class="hero__line">I build software that <em>makes a difference</em> — and make sure it holds up when it counts.</p>
+        <div class="clock mono"><span class="pulse"></span><span>{{ clockText }}</span></div>
+        <div class="links">
+          <a href="https://github.com/mskothari07" target="_blank" rel="noopener">GitHub ↗</a>
+          <a href="https://www.linkedin.com/in/kothari-meet/" target="_blank" rel="noopener">LinkedIn ↗</a>
+        </div>
+      </section>
+
+      <section class="sec">
+        <div class="label">Right now</div>
+        <div class="rows">
+        <div class="row"><span class="row__k">Building</span><span class="row__v">An iOS app that holds my everything — expenses, fitness, the lot. Built for an audience of one.</span></div>
+        <div class="row"><span class="row__k">Exploring</span><span class="row__v">AI that makes a real difference day to day — tools I’d actually use, not demos.</span></div>
+        <div class="row"><span class="row__k">Ask me about</span><span class="row__v">Turning a messy manual process into one that runs itself — for a bank, an ops team, or my own life.</span></div>
+        </div>
+      </section>
+
+      <section class="sec">
+        <div class="label">Where I’ve worked</div>
+        <div>
+          <sc-for list="{{ companies }}" as="c" hint-placeholder-count="2">
+            <div class="co">
+              <button type="button" class="co__head" onClick="{{ c.toggle }}">
+                <span class="co__mark">{{ c.mark }}</span>
+                <span class="co__who"><span class="co__name">{{ c.name }}</span><span class="co__role">{{ c.headline }}</span></span>
+                <span class="co__when">{{ c.span }}<br><b>{{ c.dur }}</b></span>
+                <svg class="{{ c.chevClass }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"></path></svg>
+              </button>
+              <sc-if value="{{ c.open }}" hint-placeholder-val="{{ false }}">
+                <div class="co__body">
+                  <sc-for list="{{ c.roles }}" as="r" hint-placeholder-count="1">
+                    <div>
+                      <div class="role__head"><span class="role__title">{{ r.title }}</span><span class="role__span">{{ r.span }} · {{ r.dur }}</span></div>
+                      <ul class="ticks">
+                        <sc-for list="{{ r.shown }}" as="b" hint-placeholder-count="3"><li><strong>{{ b.lead }}</strong> {{ b.text }}</li></sc-for>
+                      </ul>
+                      <sc-if value="{{ r.hasMore }}"><button type="button" class="toggle" onClick="{{ r.toggle }}">{{ r.moreLabel }}</button></sc-if>
+                    </div>
+                  </sc-for>
+                </div>
+              </sc-if>
+            </div>
+          </sc-for>
+        </div>
+      </section>
+
+      <section class="sec">
+        <div class="label">Selected work</div>
+        <div class="items">
+        <div class="item">
+          <div class="item__title">Dynamic payout routing</div>
+          <p class="item__note">Every payout picks its own bank — weighing fees, speed, country and earnings — instead of a fixed list.</p>
+          <div class="item__meta"><span class="chip">Verto</span><span class="chip">Routing</span><span class="chip">2024–now</span></div>
+        </div>
+        <div class="item">
+          <div class="item__title">Straight-through payments</div>
+          <p class="item__note">Cross-border payments from instruction to settlement with nobody touching them, at $1B+ a month.</p>
+          <div class="item__meta"><span class="chip">Verto</span><span class="chip">STP</span><span class="chip">Kafka</span></div>
+        </div>
+        <div class="item">
+          <div class="item__title">One API, 50+ providers</div>
+          <p class="item__note">Stripe, Adyen, Plaid and more behind a single integration for Optty — built with a team of six I led.</p>
+          <div class="item__meta"><span class="chip">Blazeclan</span><span class="chip">Team lead</span><span class="chip">2023–24</span></div>
+        </div>
+        </div>
+      </section>
+
+      <section class="sec">
+        <div class="label">After hours</div>
+        <div class="items">
+        <a class="item" href="Builds.dc.html">
+          <div class="item__top"><span class="item__title">Whisper Room</span><span class="entry__leader"></span><span class="stamp stamp--settled">SETTLED 2025</span></div>
+          <p class="item__note">A chat room that forgets. Make a room, share its ID, talk in real time.</p>
+        </a>
+        <a class="item" href="Builds.dc.html">
+          <div class="item__top"><span class="item__title">My own Claude Code</span><span class="entry__leader"></span><span class="stamp stamp--settled">SETTLED 2026</span></div>
+          <p class="item__note">An AI coding agent, from scratch. Give it a task and it runs the model in a loop.</p>
+        </a>
+        <a class="item" href="Builds.dc.html">
+          <div class="item__top"><span class="item__title">An iOS app for everything</span><span class="entry__leader"></span><span class="stamp stamp--pending">PENDING</span></div>
+          <p class="item__note">Expenses, fitness and the rest of my day in one place.</p>
+        </a>
+        </div>
+        <a class="more" href="Builds.dc.html">What I build when nobody’s asking <span>→</span></a>
+      </section>
+
+      <section class="sec">
+        <div class="label">From The Ledger</div>
+        <div class="items">
+        <a class="item" href="LedgerPost.dc.html">
+          <div class="item__top"><span class="item__title">Building a chat that forgets</span><span class="entry__leader"></span><span class="stamp stamp--draft">DRAFT</span></div>
+          <p class="item__note">How Whisper Room passes messages along without keeping any of them — Socket.IO rooms, one Redis set, and a delete that reaches everyone.</p>
+        </a>
+        <div class="item">
+          <div class="item__top"><span class="item__title">Writing my own Claude Code</span><span class="entry__leader"></span><span class="stamp stamp--draft">DRAFT</span></div>
+          <p class="item__note">An agent loop, three tools, and what it taught me about AI agents.</p>
+        </div>
+        </div>
+        <a class="more" href="Ledger.dc.html">Open The Ledger <span>→</span></a>
+      </section>
+
+      <section class="sec">
+        <div class="label">Toolkit</div>
+        <dl class="kit"><dt>Languages</dt><dd>TypeScript, JavaScript, SQL</dd><dt>Backend</dt><dd>NestJS, Node.js, Express, TypeORM</dd><dt>Data</dt><dd>PostgreSQL, MySQL, MongoDB, Redis, Kafka</dd><dt>Frontend</dt><dd>React, Angular, Next.js</dd><dt>Cloud</dt><dd>AWS, GCP, Docker, CI/CD</dd><dt>Testing</dt><dd>Jest, Playwright</dd></dl>
+        <p class="muted" style="margin-top:16px;font-size:14px">B.Tech, MIT Academy of Engineering, Pune (2018–22) · AWS Certified Cloud Practitioner</p>
+      </section>
+
+      <section class="invite">
+        <h2 class="invite__title">Work with me</h2>
+        <p class="invite__say">Hiring, or building something that matters? Any domain, any stack — tell me what you have in mind. I reply within a day.</p>
+        <div class="invite__do">
+          <a class="btn btn--solid" href="mailto:reachmskothari@gmail.com?subject=Let%27s%20build%20something&amp;body=Hi%20Meet%2C%0A%0AI%20found%20you%20through%20your%20site.%0A%0AWhat%20I%20have%20in%20mind%3A%20%0A">Email me →</a>
+          <button type="button" class="btn btn--ghost" onClick="{{ copyEmail }}">{{ copyLabel }}</button>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="foot">
+    <div class="wrap foot__in">
+      <span>© {{ year }} Meet Kothari · Pune</span>
+      <span style="display:flex;gap:16px"><a href="https://github.com/mskothari07" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/kothari-meet/" target="_blank" rel="noopener">LinkedIn</a><span>All entries reconciled ✓</span></span>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280}}'>
+const COMPANIES = [
+  { id: "verto", mark: "V", name: "Verto", start: "2024-08", end: null, roles: [
+      { title: "Full Stack Engineer", start: "2024-08", end: null, bullets: [
+        { lead: "Straight-through payments at $1B+ a month.", text: "Cross-border payments move from instruction to settlement with nobody touching them." },
+        { lead: "Routing that picks the bank.", text: "Fixed per-currency priority lists gave way to routing that weighs payment type, country, amount, expected earnings, speed, fees and industry rules for every payout." },
+        { lead: "99.9% of payouts automated.", text: "Visa, Standard Chartered and Citibank integrated for international payouts." },
+        { lead: "Reconciliation, from scratch.", text: "Every high-value transaction can be traced and audited \u2014 what compliance needs." },
+        { lead: "~2 hours a day handed back.", text: "An SFTP integration swaps payment files with banks automatically instead of by hand." },
+        { lead: "Liquidity without bank portals.", text: "Transfers between Verto\u2019s own accounts run through bank APIs, not someone typing them into a portal." },
+        { lead: "A Visa card product.", text: "Physical card delivery, and reversals of payments and holds on card transactions." },
+        { lead: "A steadier platform.", text: "Led stabilization work on Kafka event pipelines, monitoring and engineering workflows. Jest and Playwright tests ship with every feature." }
+      ] }
+  ] },
+  { id: "blazeclan", mark: "B", name: "Blazeclan Technologies", start: "2022-06", end: "2024-08", roles: [
+      { title: "Cloud Application Developer", start: "2023-01", end: "2024-08", bullets: [
+        { lead: "50+ payment providers, one API.", text: "Stripe, Square, Adyen, Fiserv and Plaid behind Optty\u2019s universal payment platform." },
+        { lead: "Led a team of six", text: "through those integrations, contributing to 30% business growth." },
+        { lead: "+40% admin portal engagement", text: "from a wallet management system built for the portal." },
+        { lead: "Order creation 50% faster.", text: "Redis caching cut the database calls on the order path." }
+      ] },
+      { title: "Cloud Fellow \u2014 Intern", start: "2022-06", end: "2022-12", bullets: [
+        { lead: "Onboarding for 200+ employees.", text: "A MERN portal that took 60% of the paperwork out of joining." },
+        { lead: "Releases 40% faster.", text: "A CI/CD pipeline that automated build and deploy." }
+      ] }
+  ] }
+];
+
+const EMAIL = "reachmskothari@gmail.com";
+const SHOW = 3;
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+function ym(v) { if (!v) { const d = new Date(); return [d.getFullYear(), d.getMonth() + 1]; } const p = v.split("-"); return [Number(p[0]), Number(p[1])]; }
+function span(a, b) { const x = ym(a); return MONTHS[x[1] - 1] + " " + x[0] + " \u2014 " + (b ? MONTHS[ym(b)[1] - 1] + " " + ym(b)[0] : "Present"); }
+/* "2 yrs 5 mos", counted to today so the page never goes stale */
+function dur(a, b) { const x = ym(a), y = ym(b); const n = (y[0] * 12 + y[1]) - (x[0] * 12 + x[1]) + 1; const yr = Math.floor(n / 12), mo = n % 12, o = [];
+  if (yr) o.push(yr + (yr === 1 ? " yr" : " yrs")); if (mo) o.push(mo + (mo === 1 ? " mo" : " mos")); return o.join(" "); }
+/* local time in Pune, with a guess at what I'm up to */
+function clock() {
+  const now = new Date();
+  let t = "", h = 12;
+  try {
+    t = new Intl.DateTimeFormat("en-IN", { timeZone: "Asia/Kolkata", hour: "numeric", minute: "2-digit", hour12: true }).format(now).toUpperCase();
+    h = Number(new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Kolkata", hour: "2-digit", hour12: false }).format(now));
+  } catch (e) {}
+  const doing = h < 7 ? "probably asleep" : h < 10 ? "probably on coffee one" : h < 19 ? "probably shipping something" : h < 23 ? "probably on a side project" : "probably asleep";
+  return t + " in Pune \u2014 " + doing;
+}
+
+class Component extends DCLogic {
+  state = { theme: "light", open: { verto: true }, more: {}, copied: false, clock: "" };
+  componentDidMount() {
+    let t = null;
+    try { t = localStorage.getItem("mk-portfolio-theme"); } catch (e) {}
+    if (t !== "dark" && t !== "light") t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    this.applyTheme(t);
+    if (this.mount) this.mount();
+  }
+  applyTheme(theme) {
+    try { document.documentElement.setAttribute("data-mkpf", theme); } catch (e) {}
+    try { localStorage.setItem("mk-portfolio-theme", theme); } catch (e) {}
+    this.setState({ theme });
+  }
+  themeVals() {
+    const dark = this.state.theme === "dark";
+    return { isDark: dark, isLight: !dark, themeLabel: dark ? "Switch to light mode" : "Switch to dark mode",
+      toggleTheme: () => this.applyTheme(dark ? "light" : "dark"), year: new Date().getFullYear() };
+  }
+  mount() {
+    this.setState({ clock: clock() });
+    this.tick = setInterval(() => this.setState({ clock: clock() }), 30000);
+  }
+  componentWillUnmount() { clearInterval(this.tick); clearTimeout(this.copyT); }
+  copyEmail() {
+    const done = () => { this.setState({ copied: true }); clearTimeout(this.copyT); this.copyT = setTimeout(() => this.setState({ copied: false }), 2200); };
+    try { navigator.clipboard.writeText(EMAIL).then(done, done); } catch (e) { done(); }
+  }
+  renderVals() {
+    const companies = COMPANIES.map(c => {
+      const open = !!this.state.open[c.id];
+      return {
+        mark: c.mark, name: c.name, open,
+        headline: c.roles[0].title + (c.roles.length > 1 ? " \u00b7 " + c.roles.length + " roles" : ""),
+        span: span(c.start, c.end), dur: dur(c.start, c.end),
+        chevClass: open ? "co__chev co__chev--open" : "co__chev",
+        toggle: () => this.setState(s => ({ open: Object.assign({}, s.open, { [c.id]: !s.open[c.id] }) })),
+        roles: c.roles.map((r, i) => {
+          const key = c.id + i, all = !!this.state.more[key], extra = r.bullets.length - SHOW;
+          return {
+            title: r.title, span: span(r.start, r.end), dur: dur(r.start, r.end),
+            shown: all ? r.bullets : r.bullets.slice(0, SHOW),
+            hasMore: extra > 0, moreLabel: all ? "Show less" : "+ " + extra + " more",
+            toggle: () => this.setState(s => ({ more: Object.assign({}, s.more, { [key]: !s.more[key] }) }))
+          };
+        })
+      };
+    });
+    return Object.assign(this.themeVals(), {
+      companies, clockText: this.state.clock || "\u00a0",
+      copyLabel: this.state.copied ? "Copied \u2713" : "Copy email",
+      copyEmail: () => this.copyEmail()
+    });
+  }
+}
+</script>
+</body>
+</html>

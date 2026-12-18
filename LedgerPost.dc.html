@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head><script src="./_runtime/open-from-disk.js" data-key="e654d126-0c42-4b75-a6a9-a87aca80b8b8"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Building a chat that forgets — The Ledger</title>
+<script src="./support.js"></script>
+</head>
+<body style="margin:0">
+<x-dc>
+<helmet data-dc-atomics>
+<link rel="stylesheet" href="_ds/industry-7643bee2-072b-42dc-a887-0a78a4204521/styles.css">
+<script src="_ds/industry-7643bee2-072b-42dc-a887-0a78a4204521/_ds_bundle.js"></script>
+<link rel="stylesheet" href="site.css">
+</helmet>
+<div class="mk">
+  <header class="nav">
+    <div class="wrap nav__in">
+      <a href="Home.dc.html" class="brand"><span class="brand__mark">MK</span><span class="brand__name">MEET KOTHARI</span></a>
+      <a href="Builds.dc.html" class="nav__link">After hours</a>
+      <a href="Ledger.dc.html" class="nav__link nav__link--on">The Ledger</a>
+      <a href="uploads/Meet-Kothari-Resume.pdf" target="_blank" rel="noopener" class="nav__link">Resume</a>
+      <button type="button" class="icon-btn" onClick="{{ toggleTheme }}" aria-label="{{ themeLabel }}" title="{{ themeLabel }}">
+        <sc-if value="{{ isDark }}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"></path></svg></sc-if>
+        <sc-if value="{{ isLight }}" hint-placeholder-val="{{ true }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg></sc-if>
+      </button>
+    </div>
+  </header>
+  <main class="main">
+    <article class="wrap">
+      <div class="crumbs"><a href="Home.dc.html">Meet Kothari</a> / <a href="Ledger.dc.html">The Ledger</a> / Building</div>
+      <h1 class="page-title" style="font-size:clamp(36px,7.4vw,52px)">Building a chat that forgets</h1>
+      <p class="page-dek">How Whisper Room passes messages along without keeping any of them &mdash; Socket.IO rooms, one Redis set, and a delete that reaches everyone.</p>
+      <p class="draft-note">Draft &mdash; written from the Whisper Room code. Read it, change anything that isn&rsquo;t how you&rsquo;d say it, then publish.</p>
+      <div class="post-meta"><span>Meet Kothari</span><span>&middot;</span><span>302 words</span><span>&middot;</span><span>2 min read</span><span class="chip">Building</span></div>
+      <nav class="toc"><div class="toc__label">ON THIS PAGE</div><ol><li><a href="#shape">The shape of it</a></li><li><a href="#relay">Relay, don&rsquo;t record</a></li><li><a href="#delete">Deleting for everyone</a></li><li><a href="#next">What I&rsquo;d change next</a></li></ol></nav>
+      <div class="prose">
+        <p>Most chat apps are built to remember. Whisper Room is built to forget. You make a room, share its ID with whoever you want in it, and talk. When you&rsquo;re done, you delete the room &mdash; and it&rsquo;s gone for everyone, at the same moment.</p>
+        <p>There is no message table, no history, no backup to leak. The server&rsquo;s job is to pass messages along, not to keep them.</p>
+        <h2 id="shape">The shape of it</h2>
+        <p>Two small pieces. A Next.js page that holds the conversation in memory, and a Node server running Socket.IO with Redis beside it. Redis never sees a message. It only tracks which connections are in which room.</p>
+        <div class="flow"><b>create</b><span>the page makes a short room ID and the server opens a set for it</span><b>join</b><span>the server checks the room exists, then adds your connection</span><b>send</b><span>the server relays to everyone in the room &mdash; and writes nothing down</span><b>delete</b><span>everyone is told, everyone leaves, the set is removed</span></div>
+        <h2 id="relay">Relay, don&rsquo;t record</h2>
+        <p>Sending a message is the whole idea in four lines. The server checks the room is alive, then hands the message to everyone in it:</p>
+        <pre><code>socket.on(&#x27;send-message&#x27;, async ({ sessionId, user, message }) =&gt; {
+  const sockets = await redis.smembers(`session:${sessionId}`);
+  if (sockets.length &gt; 0) {
+    io.to(sessionId).emit(&#x27;receive-message&#x27;, { sessionId, user, message });
+  }
+});</code></pre>
+        <p>Nothing is persisted on the way through. If you weren&rsquo;t connected when a message went by, it never existed for you.</p>
+        <h2 id="delete">Deleting for everyone</h2>
+        <p>Delete is the feature, so it has to be total. The server tells the room first, then removes every connection from it, then deletes the set:</p>
+        <pre><code>socket.on(&#x27;delete-session&#x27;, async (sessionId) =&gt; {
+  io.to(sessionId).emit(&#x27;session-deleted&#x27;);
+  const sockets = await redis.smembers(`session:${sessionId}`);
+  sockets.forEach((id) =&gt; io.sockets.sockets.get(id)?.leave(sessionId));
+  await redis.del(`session:${sessionId}`);
+});</code></pre>
+        <p>On the page, hearing session-deleted clears the screen and reloads. The conversation only ever lived in that tab&rsquo;s memory, so there is nothing left to clean up.</p>
+        <h2 id="next">What I&rsquo;d change next</h2>
+        <ul><li>Stronger room IDs. Math.random() is fine for a prototype; crypto.randomUUID() is what a private room deserves.</li><li>No KEYS on disconnect. Scanning every room to drop one connection is fine with ten rooms and slow with ten thousand &mdash; a small reverse index fixes it.</li><li>Rooms that expire. A TTL on each set, so a room nobody deletes still disappears on its own.</li></ul>
+        <p class="aside">The best part of building it: the hardest feature &mdash; forgetting &mdash; turned out to be the one that needed the least code.</p>
+      </div>
+      <div class="post-end">
+        <a href="Ledger.dc.html">&larr; Back to The Ledger</a>
+        <a href="https://github.com/mskothari07/whisper-room" target="_blank" rel="noopener">Read the code &nearr;</a>
+        <a href="https://whisper-room.vercel.app" target="_blank" rel="noopener">Try Whisper Room &nearr;</a>
+      </div>
+    </article>
+  </main>
+  <footer class="foot">
+    <div class="wrap foot__in">
+      <span>&copy; {{ year }} Meet Kothari &middot; Pune</span>
+      <span style="display:flex;gap:16px"><a href="https://github.com/mskothari07" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/kothari-meet/" target="_blank" rel="noopener">LinkedIn</a><span>All entries reconciled &#10003;</span></span>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280}}'>
+class Component extends DCLogic {
+  state = { theme: "light" };
+  componentDidMount() {
+    let t = null;
+    try { t = localStorage.getItem("mk-portfolio-theme"); } catch (e) {}
+    if (t !== "dark" && t !== "light") t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    this.applyTheme(t);
+    if (this.mount) this.mount();
+  }
+  applyTheme(theme) {
+    try { document.documentElement.setAttribute("data-mkpf", theme); } catch (e) {}
+    try { localStorage.setItem("mk-portfolio-theme", theme); } catch (e) {}
+    this.setState({ theme });
+  }
+  themeVals() {
+    const dark = this.state.theme === "dark";
+    return { isDark: dark, isLight: !dark, themeLabel: dark ? "Switch to light mode" : "Switch to dark mode",
+      toggleTheme: () => this.applyTheme(dark ? "light" : "dark"), year: new Date().getFullYear() };
+  }
+  renderVals() { return this.themeVals(); }
+}
+</script>
+</body>
+</html>
