@@ -1,0 +1,10 @@
+[build]
+  base = "portfolio-app"
+  command = "npm ci --include=dev && npm run build"
+  publish = "dist"
+
+# Client-side routing: serve index.html for app routes like /ledger and /after-hours
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
